@@ -184,14 +184,16 @@ namespace OfficeWorker.Runtime.UI
                     if (img != null)
                     {
                         img.color = selected
-                            ? new Color(0.20f, 0.56f, 0.96f, 1f)
-                            : new Color(0.16f, 0.20f, 0.28f, 1f);
+                            ? new Color(0.95f, 0.96f, 0.98f, 1f)
+                            : new Color(0.80f, 0.84f, 0.90f, 1f);
                     }
 
                     var lbl = tabButtons[i].GetComponentInChildren<Text>();
                     if (lbl != null)
                     {
-                        lbl.color = selected ? Color.white : new Color(0.72f, 0.78f, 0.88f, 1f);
+                        lbl.color = selected
+                            ? new Color(0.11f, 0.31f, 0.85f, 1f)
+                            : new Color(0.32f, 0.38f, 0.48f, 1f);
                     }
                 }
             }
@@ -306,11 +308,11 @@ namespace OfficeWorker.Runtime.UI
                 bg.sprite = cardSprite;
                 bg.type = Image.Type.Sliced;
             }
-            bg.color = new Color(0.14f, 0.17f, 0.24f, 1f);
+            bg.color = Color.white;
 
             var le = rowGo.GetComponent<LayoutElement>();
-            le.preferredHeight = 152f;
-            le.minHeight = 152f;
+            le.preferredHeight = 136f;
+            le.minHeight = 136f;
 
             // 좌측 컬러 포인트 바
             var accentGo = new GameObject("AccentBar", typeof(RectTransform), typeof(Image));
@@ -338,9 +340,9 @@ namespace OfficeWorker.Runtime.UI
             titleRect.offsetMax = new Vector2(-8f, -14f);
             var titleText = titleGo.GetComponent<Text>();
             titleText.font = font;
-            titleText.fontSize = 30;
+            titleText.fontSize = 29;
             titleText.fontStyle = FontStyle.Bold;
-            titleText.color = new Color(0.96f, 0.98f, 1f, 1f);
+            titleText.color = new Color(0.12f, 0.16f, 0.24f, 1f);
             titleText.alignment = TextAnchor.LowerLeft;
 
             var subGo = new GameObject("Subtitle", typeof(RectTransform), typeof(Text));
@@ -348,20 +350,20 @@ namespace OfficeWorker.Runtime.UI
             var subRect = subGo.GetComponent<RectTransform>();
             subRect.anchorMin = new Vector2(0f, 0f);
             subRect.anchorMax = new Vector2(hasSecondary ? 0.58f : 0.72f, 0.50f);
-            subRect.offsetMin = new Vector2(38f, 14f);
+            subRect.offsetMin = new Vector2(38f, 12f);
             subRect.offsetMax = new Vector2(-8f, -4f);
             var subText = subGo.GetComponent<Text>();
             subText.font = font;
-            subText.fontSize = 23;
-            subText.color = new Color(0.72f, 0.78f, 0.88f, 1f);
+            subText.fontSize = 22;
+            subText.color = new Color(0.36f, 0.42f, 0.52f, 1f);
             subText.alignment = TextAnchor.UpperLeft;
 
             Button primaryBtn = CreateRowButton(
                 rowGo.transform,
                 "PrimaryBtn",
-                hasSecondary ? new Vector2(0.60f, 0.16f) : new Vector2(0.74f, 0.16f),
-                hasSecondary ? new Vector2(0.78f, 0.84f) : new Vector2(0.97f, 0.84f),
-                new Color(0.18f, 0.56f, 0.90f, 1f),
+                hasSecondary ? new Vector2(0.60f, 0.15f) : new Vector2(0.73f, 0.15f),
+                hasSecondary ? new Vector2(0.78f, 0.85f) : new Vector2(0.97f, 0.85f),
+                new Color(0.16f, 0.58f, 0.94f, 1f),
                 font,
                 out Text primaryLabel);
             primaryBtn.onClick.AddListener(() => onPrimary?.Invoke());
@@ -421,8 +423,8 @@ namespace OfficeWorker.Runtime.UI
 
             var btn = btnGo.GetComponent<Button>();
             var colors = btn.colors;
-            colors.disabledColor = new Color(0.32f, 0.36f, 0.44f, 0.65f);
-            colors.pressedColor = new Color(0.82f, 0.82f, 0.82f, 1f);
+            colors.disabledColor = new Color(0.76f, 0.80f, 0.86f, 0.85f);
+            colors.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
             btn.colors = colors;
 
             var labelGo = new GameObject("Label", typeof(RectTransform), typeof(Text));

@@ -237,98 +237,28 @@ namespace OfficeWorker.Editor
             safeGo.AddComponent<SafeAreaFitter>();
 
             // =========================================================================
-            // 1. Top HUD (top 22%: 0.78 ~ 1.0)
+            // 1. Center Tap Stage (43% ~ 100%, full bright office backdrop like Beggar Life)
             // =========================================================================
-            var topHud = CreatePanel("TopHUD", safeGo.transform, new Color(0.10f, 0.13f, 0.19f, 0.98f));
-            SetAnchors(topHud, new Vector2(0f, 0.78f), new Vector2(1f, 1f));
-
-            // Header divider line
-            var headerDivider = CreatePanel("HeaderDivider", topHud.transform, new Color(0.22f, 0.28f, 0.38f, 0.8f));
-            SetAnchors(headerDivider, new Vector2(0f, 0f), new Vector2(1f, 0.015f));
-
-            // Rank & Prestige Pill Badges
-            var rankBg = CreateSlicedPanel("RankBadgeBg", topHud.transform, art.PillBadge, new Color(0.17f, 0.23f, 0.34f, 1f));
-            SetAnchors(rankBg, new Vector2(0.04f, 0.74f), new Vector2(0.56f, 0.94f));
-            Text rankBadge = CreateText("RankBadge", rankBg.transform, font, 30, FontStyle.Bold, new Color(0.48f, 0.84f, 1f, 1f), TextAnchor.MiddleCenter);
-            StretchFull(rankBadge.rectTransform);
-
-            var prestigeBg = CreateSlicedPanel("PrestigeBadgeBg", topHud.transform, art.PillBadge, new Color(0.24f, 0.20f, 0.14f, 1f));
-            SetAnchors(prestigeBg, new Vector2(0.60f, 0.74f), new Vector2(0.96f, 0.94f));
-            Text prestigeBadge = CreateText("PrestigeBadge", prestigeBg.transform, font, 26, FontStyle.Bold, new Color(1f, 0.82f, 0.28f, 1f), TextAnchor.MiddleCenter);
-            StretchFull(prestigeBadge.rectTransform);
-
-            // Money Row (CoinIcon + MoneyText)
-            var moneyRow = CreateUIObject("MoneyRow", topHud.transform).GetComponent<RectTransform>();
-            SetAnchors(moneyRow, new Vector2(0.05f, 0.43f), new Vector2(0.95f, 0.72f));
-
-            var coinGo = CreateSpriteImage("CoinIcon", moneyRow.transform, art.CoinIcon, Color.white);
-            coinGo.anchorMin = new Vector2(0.08f, 0.12f);
-            coinGo.anchorMax = new Vector2(0.20f, 0.88f);
-            coinGo.offsetMin = Vector2.zero;
-            coinGo.offsetMax = Vector2.zero;
-            coinGo.GetComponent<Image>().preserveAspect = true;
-
-            Text moneyText = CreateText("MoneyText", moneyRow.transform, font, 56, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
-            SetAnchors(moneyText.rectTransform, new Vector2(0.16f, 0f), new Vector2(0.94f, 1f));
-            var moneyOutline = moneyText.gameObject.AddComponent<Outline>();
-            moneyOutline.effectColor = new Color(0f, 0f, 0f, 0.55f);
-            moneyOutline.effectDistance = new Vector2(2f, -2f);
-
-            // CPS & Tap Income Pill Badges
-            var cpsBg = CreateSlicedPanel("CpsBadgeBg", topHud.transform, art.PillBadge, new Color(0.14f, 0.21f, 0.24f, 1f));
-            SetAnchors(cpsBg, new Vector2(0.04f, 0.23f), new Vector2(0.49f, 0.41f));
-            Text cpsText = CreateText("CpsText", cpsBg.transform, font, 24, FontStyle.Bold, new Color(0.48f, 0.94f, 0.66f, 1f), TextAnchor.MiddleCenter);
-            StretchFull(cpsText.rectTransform);
-
-            var tapBg = CreateSlicedPanel("TapBadgeBg", topHud.transform, art.PillBadge, new Color(0.22f, 0.19f, 0.15f, 1f));
-            SetAnchors(tapBg, new Vector2(0.51f, 0.23f), new Vector2(0.96f, 0.41f));
-            Text tapText = CreateText("TapIncomeText", tapBg.transform, font, 24, FontStyle.Bold, new Color(1f, 0.84f, 0.36f, 1f), TextAnchor.MiddleCenter);
-            StretchFull(tapText.rectTransform);
-
-            // Fever Bar
-            var feverBg = CreateSlicedPanel("FeverBarBg", topHud.transform, art.ProgressBar, new Color(0.16f, 0.20f, 0.28f, 1f));
-            SetAnchors(feverBg, new Vector2(0.04f, 0.05f), new Vector2(0.96f, 0.19f));
-
-            var feverFillGo = CreateUIObject("FeverFill", feverBg.transform);
-            var feverFillRect = feverFillGo.GetComponent<RectTransform>();
-            StretchFull(feverFillRect);
-            var feverFillImage = feverFillGo.AddComponent<Image>();
-            feverFillImage.sprite = art.ProgressBar != null ? art.ProgressBar : art.White;
-            feverFillImage.type = Image.Type.Filled;
-            feverFillImage.fillMethod = Image.FillMethod.Horizontal;
-            feverFillImage.fillOrigin = 0;
-            feverFillImage.fillAmount = 0f;
-            feverFillImage.color = new Color(0.22f, 0.78f, 0.96f, 1f);
-
-            Text feverStatus = CreateText("FeverStatusText", feverBg.transform, font, 22, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
-            StretchFull(feverStatus.rectTransform);
-            var feverOutline = feverStatus.gameObject.AddComponent<Outline>();
-            feverOutline.effectColor = new Color(0f, 0f, 0f, 0.65f);
-            feverOutline.effectDistance = new Vector2(1.5f, -1.5f);
-
-            // =========================================================================
-            // 2. Center Tap Stage (43% ~ 78%)
-            // =========================================================================
-            var centerStage = CreatePanel("CenterTapStage", safeGo.transform, new Color(0.13f, 0.17f, 0.25f, 1f));
-            SetAnchors(centerStage, new Vector2(0f, 0.43f), new Vector2(1f, 0.78f));
+            var centerStage = CreatePanel("CenterTapStage", safeGo.transform, new Color(0.89f, 0.94f, 0.98f, 1f));
+            SetAnchors(centerStage, new Vector2(0f, 0.43f), new Vector2(1f, 1f));
 
             // Office Floor strip
-            var floor = CreatePanel("OfficeFloor", centerStage.transform, new Color(0.09f, 0.12f, 0.18f, 1f));
-            SetAnchors(floor, new Vector2(0f, 0f), new Vector2(1f, 0.24f));
+            var floor = CreatePanel("OfficeFloor", centerStage.transform, new Color(0.76f, 0.82f, 0.89f, 1f));
+            SetAnchors(floor, new Vector2(0f, 0f), new Vector2(1f, 0.16f));
 
-            // Office Window (left-top)
+            // Office Window (left-mid, below top floating HUD)
             var windowRect = CreateSpriteImage("OfficeWindow", centerStage.transform, art.OfficeWindow, Color.white);
-            SetAnchors(windowRect, new Vector2(0.05f, 0.50f), new Vector2(0.36f, 0.92f));
+            SetAnchors(windowRect, new Vector2(0.05f, 0.36f), new Vector2(0.36f, 0.68f));
             windowRect.GetComponent<Image>().preserveAspect = true;
 
             // Character Fever Aura
             var auraRect = CreateSpriteImage("FeverAura", centerStage.transform, art.PillBadge, new Color(1f, 0.80f, 0.18f, 0f));
-            SetAnchors(auraRect, new Vector2(0.28f, 0.24f), new Vector2(0.72f, 0.86f));
+            SetAnchors(auraRect, new Vector2(0.28f, 0.16f), new Vector2(0.72f, 0.62f));
             auraRect.gameObject.SetActive(false);
 
             // Protagonist Character (behind desk)
             var charRoot = CreateUIObject("OfficeWorkerCharacter", centerStage.transform).GetComponent<RectTransform>();
-            SetAnchors(charRoot, new Vector2(0.32f, 0.22f), new Vector2(0.68f, 0.86f));
+            SetAnchors(charRoot, new Vector2(0.33f, 0.16f), new Vector2(0.67f, 0.62f));
 
             // Body + Tie
             var bodyRect = CreateSpriteImage("CharBody", charRoot.transform, art.CharBody, new Color(0.48f, 0.54f, 0.62f, 1f));
@@ -374,40 +304,40 @@ namespace OfficeWorker.Editor
 
             // Speech Bubble
             var bubbleRect = CreateSlicedPanel("SpeechBubble", centerStage.transform, art.SpeechBubble, Color.white);
-            SetAnchors(bubbleRect, new Vector2(0.62f, 0.66f), new Vector2(0.97f, 0.90f));
+            SetAnchors(bubbleRect, new Vector2(0.63f, 0.44f), new Vector2(0.96f, 0.64f));
             Text bubbleText = CreateText("BubbleText", bubbleRect.transform, font, 22, FontStyle.Bold, new Color(0.14f, 0.18f, 0.26f, 1f), TextAnchor.MiddleCenter);
             SetAnchors(bubbleText.rectTransform, new Vector2(0.08f, 0.22f), new Vector2(0.92f, 0.92f));
             bubbleRect.gameObject.SetActive(false);
 
             // Desk (in front of character torso)
             var deskRect = CreateSpriteImage("OfficeDesk", centerStage.transform, art.OfficeDesk, Color.white);
-            SetAnchors(deskRect, new Vector2(0.10f, 0.08f), new Vector2(0.90f, 0.30f));
+            SetAnchors(deskRect, new Vector2(0.08f, 0.05f), new Vector2(0.92f, 0.22f));
 
             // Desk Props: Coffee Mug (left), Laptop (center), Plant Pot (right)
             var mugRect = CreateSpriteImage("CoffeeMug", centerStage.transform, art.CoffeeMug, Color.white);
-            SetAnchors(mugRect, new Vector2(0.16f, 0.22f), new Vector2(0.26f, 0.40f));
+            SetAnchors(mugRect, new Vector2(0.15f, 0.16f), new Vector2(0.25f, 0.29f));
             mugRect.GetComponent<Image>().preserveAspect = true;
 
             var laptopRect = CreateSpriteImage("Laptop", centerStage.transform, art.Laptop, Color.white);
-            SetAnchors(laptopRect, new Vector2(0.38f, 0.20f), new Vector2(0.62f, 0.42f));
+            SetAnchors(laptopRect, new Vector2(0.38f, 0.15f), new Vector2(0.62f, 0.31f));
             laptopRect.GetComponent<Image>().preserveAspect = true;
 
             var plantRect = CreateSpriteImage("PlantPot", centerStage.transform, art.PlantPot, Color.white);
-            SetAnchors(plantRect, new Vector2(0.74f, 0.22f), new Vector2(0.85f, 0.44f));
+            SetAnchors(plantRect, new Vector2(0.74f, 0.16f), new Vector2(0.85f, 0.33f));
             plantRect.GetComponent<Image>().preserveAspect = true;
 
             // Typing Hands on Laptop
             var leftHandRect = CreateSpriteImage("LeftHand", centerStage.transform, art.CharHand, Color.white);
-            SetAnchors(leftHandRect, new Vector2(0.39f, 0.19f), new Vector2(0.45f, 0.27f));
+            SetAnchors(leftHandRect, new Vector2(0.39f, 0.14f), new Vector2(0.45f, 0.20f));
             leftHandRect.GetComponent<Image>().preserveAspect = true;
 
             var rightHandRect = CreateSpriteImage("RightHand", centerStage.transform, art.CharHand, Color.white);
-            SetAnchors(rightHandRect, new Vector2(0.55f, 0.19f), new Vector2(0.61f, 0.27f));
+            SetAnchors(rightHandRect, new Vector2(0.55f, 0.14f), new Vector2(0.61f, 0.20f));
             rightHandRect.GetComponent<Image>().preserveAspect = true;
 
-            // Character Caption / Tap Hint at bottom of stage
-            Text charCaption = CreateText("CharacterCaption", centerStage.transform, font, 24, FontStyle.Bold, new Color(0.76f, 0.84f, 0.96f, 0.92f), TextAnchor.MiddleCenter);
-            SetAnchors(charCaption.rectTransform, new Vector2(0.10f, 0.01f), new Vector2(0.90f, 0.08f));
+            // Subtle Tap Hint at bottom of stage
+            Text charCaption = CreateText("CharacterCaption", centerStage.transform, font, 21, FontStyle.Bold, new Color(0.24f, 0.32f, 0.44f, 0.85f), TextAnchor.MiddleCenter);
+            SetAnchors(charCaption.rectTransform, new Vector2(0.10f, 0.01f), new Vector2(0.90f, 0.06f));
 
             // OfficeWorkerCharacterView component
             var characterView = charRoot.gameObject.AddComponent<OfficeWorkerCharacterView>();
@@ -434,14 +364,14 @@ namespace OfficeWorker.Editor
 
             // Floating Bonus Card Button ("법인카드 찬스!")
             var bonusGo = CreateSlicedPanel("BonusCardButton", centerStage.transform, art.RoundedButton, new Color(0.98f, 0.72f, 0.12f, 1f));
-            SetAnchors(bonusGo, new Vector2(0.66f, 0.68f), new Vector2(0.96f, 0.94f));
+            SetAnchors(bonusGo, new Vector2(0.68f, 0.44f), new Vector2(0.96f, 0.65f));
             var bonusBtn = bonusGo.gameObject.AddComponent<Button>();
 
             var bonusIcon = CreateSpriteImage("BonusCardIcon", bonusGo.transform, art.BonusCard, Color.white);
             SetAnchors(bonusIcon, new Vector2(0.18f, 0.42f), new Vector2(0.82f, 0.92f));
             bonusIcon.GetComponent<Image>().preserveAspect = true;
 
-            Text bonusText = CreateText("BonusCardLabel", bonusGo.transform, font, 22, FontStyle.Bold, new Color(0.14f, 0.10f, 0.04f, 1f), TextAnchor.MiddleCenter);
+            Text bonusText = CreateText("BonusCardLabel", bonusGo.transform, font, 21, FontStyle.Bold, new Color(0.14f, 0.10f, 0.04f, 1f), TextAnchor.MiddleCenter);
             bonusText.text = "법인카드 찬스!";
             SetAnchors(bonusText.rectTransform, new Vector2(0.06f, 0.06f), new Vector2(0.94f, 0.42f));
             bonusGo.gameObject.SetActive(false);
@@ -457,13 +387,79 @@ namespace OfficeWorker.Editor
             fxSpawner.Configure(gameManager, fxContainer, charRoot);
 
             // =========================================================================
-            // 3. Bottom Tab Bar (36% ~ 43%)
+            // 2. Floating Top HUD (77% ~ 99%, overlaid cleanly over top of stage)
             // =========================================================================
-            var tabBar = CreatePanel("BottomTabBar", safeGo.transform, new Color(0.09f, 0.11f, 0.16f, 1f));
-            SetAnchors(tabBar, new Vector2(0f, 0.36f), new Vector2(1f, 0.43f));
+            var topHud = CreateSlicedPanel("TopHUD", safeGo.transform, art.RoundedCard, new Color(0.10f, 0.14f, 0.22f, 0.88f));
+            SetAnchors(topHud, new Vector2(0.03f, 0.77f), new Vector2(0.97f, 0.985f));
+
+            // Rank & Prestige Pill Badges
+            var rankBg = CreateSlicedPanel("RankBadgeBg", topHud.transform, art.PillBadge, new Color(0.18f, 0.28f, 0.44f, 1f));
+            SetAnchors(rankBg, new Vector2(0.03f, 0.72f), new Vector2(0.54f, 0.93f));
+            Text rankBadge = CreateText("RankBadge", rankBg.transform, font, 28, FontStyle.Bold, new Color(0.54f, 0.86f, 1f, 1f), TextAnchor.MiddleCenter);
+            StretchFull(rankBadge.rectTransform);
+
+            var prestigeBg = CreateSlicedPanel("PrestigeBadgeBg", topHud.transform, art.PillBadge, new Color(0.32f, 0.24f, 0.12f, 1f));
+            SetAnchors(prestigeBg, new Vector2(0.58f, 0.72f), new Vector2(0.97f, 0.93f));
+            Text prestigeBadge = CreateText("PrestigeBadge", prestigeBg.transform, font, 25, FontStyle.Bold, new Color(1f, 0.82f, 0.28f, 1f), TextAnchor.MiddleCenter);
+            StretchFull(prestigeBadge.rectTransform);
+
+            // Money Row (CoinIcon + MoneyText)
+            var moneyRow = CreateUIObject("MoneyRow", topHud.transform).GetComponent<RectTransform>();
+            SetAnchors(moneyRow, new Vector2(0.04f, 0.42f), new Vector2(0.96f, 0.70f));
+
+            var coinGo = CreateSpriteImage("CoinIcon", moneyRow.transform, art.CoinIcon, Color.white);
+            coinGo.anchorMin = new Vector2(0.06f, 0.10f);
+            coinGo.anchorMax = new Vector2(0.18f, 0.90f);
+            coinGo.offsetMin = Vector2.zero;
+            coinGo.offsetMax = Vector2.zero;
+            coinGo.GetComponent<Image>().preserveAspect = true;
+
+            Text moneyText = CreateText("MoneyText", moneyRow.transform, font, 54, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
+            SetAnchors(moneyText.rectTransform, new Vector2(0.16f, 0f), new Vector2(0.94f, 1f));
+            var moneyOutline = moneyText.gameObject.AddComponent<Outline>();
+            moneyOutline.effectColor = new Color(0f, 0f, 0f, 0.55f);
+            moneyOutline.effectDistance = new Vector2(2f, -2f);
+
+            // CPS & Tap Income Pill Badges
+            var cpsBg = CreateSlicedPanel("CpsBadgeBg", topHud.transform, art.PillBadge, new Color(0.13f, 0.24f, 0.24f, 1f));
+            SetAnchors(cpsBg, new Vector2(0.03f, 0.22f), new Vector2(0.49f, 0.40f));
+            Text cpsText = CreateText("CpsText", cpsBg.transform, font, 23, FontStyle.Bold, new Color(0.48f, 0.96f, 0.66f, 1f), TextAnchor.MiddleCenter);
+            StretchFull(cpsText.rectTransform);
+
+            var tapBg = CreateSlicedPanel("TapBadgeBg", topHud.transform, art.PillBadge, new Color(0.26f, 0.21f, 0.13f, 1f));
+            SetAnchors(tapBg, new Vector2(0.51f, 0.22f), new Vector2(0.97f, 0.40f));
+            Text tapText = CreateText("TapIncomeText", tapBg.transform, font, 23, FontStyle.Bold, new Color(1f, 0.84f, 0.36f, 1f), TextAnchor.MiddleCenter);
+            StretchFull(tapText.rectTransform);
+
+            // Fever Bar
+            var feverBg = CreateSlicedPanel("FeverBarBg", topHud.transform, art.ProgressBar, new Color(0.16f, 0.20f, 0.28f, 1f));
+            SetAnchors(feverBg, new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.18f));
+
+            var feverFillGo = CreateUIObject("FeverFill", feverBg.transform);
+            var feverFillRect = feverFillGo.GetComponent<RectTransform>();
+            StretchFull(feverFillRect);
+            var feverFillImage = feverFillGo.AddComponent<Image>();
+            feverFillImage.sprite = art.ProgressBar != null ? art.ProgressBar : art.White;
+            feverFillImage.type = Image.Type.Filled;
+            feverFillImage.fillMethod = Image.FillMethod.Horizontal;
+            feverFillImage.fillOrigin = 0;
+            feverFillImage.fillAmount = 0f;
+            feverFillImage.color = new Color(0.22f, 0.78f, 0.96f, 1f);
+
+            Text feverStatus = CreateText("FeverStatusText", feverBg.transform, font, 20, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
+            StretchFull(feverStatus.rectTransform);
+            var feverOutline = feverStatus.gameObject.AddComponent<Outline>();
+            feverOutline.effectColor = new Color(0f, 0f, 0f, 0.65f);
+            feverOutline.effectDistance = new Vector2(1.5f, -1.5f);
+
+            // =========================================================================
+            // 3. Bottom Tab Bar (37% ~ 43%, bright sheet tabs like Beggar Life)
+            // =========================================================================
+            var tabBar = CreatePanel("BottomTabBar", safeGo.transform, new Color(0.84f, 0.88f, 0.93f, 1f));
+            SetAnchors(tabBar, new Vector2(0f, 0.37f), new Vector2(1f, 0.43f));
             var tabLayout = tabBar.gameObject.AddComponent<HorizontalLayoutGroup>();
-            tabLayout.spacing = 10f;
-            tabLayout.padding = new RectOffset(14, 14, 10, 6);
+            tabLayout.spacing = 8f;
+            tabLayout.padding = new RectOffset(12, 12, 8, 0);
             tabLayout.childControlWidth = true;
             tabLayout.childControlHeight = true;
             tabLayout.childForceExpandWidth = true;
@@ -473,18 +469,18 @@ namespace OfficeWorker.Editor
             var tabButtons = new Button[tabTitles.Length];
             for (int i = 0; i < tabTitles.Length; i++)
             {
-                var btnGo = CreateSlicedPanel($"TabBtn_{i}", tabBar.transform, art.TabButton, new Color(0.16f, 0.20f, 0.28f, 1f));
+                var btnGo = CreateSlicedPanel($"TabBtn_{i}", tabBar.transform, art.TabButton, new Color(0.80f, 0.84f, 0.90f, 1f));
                 tabButtons[i] = btnGo.gameObject.AddComponent<Button>();
-                Text tabLbl = CreateText("Label", btnGo.transform, font, 26, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
+                Text tabLbl = CreateText("Label", btnGo.transform, font, 24, FontStyle.Bold, new Color(0.32f, 0.38f, 0.48f, 1f), TextAnchor.MiddleCenter);
                 tabLbl.text = tabTitles[i];
                 StretchFull(tabLbl.rectTransform);
             }
 
             // =========================================================================
-            // 4. Bottom Scroll Area (0% ~ 36%)
+            // 4. Bottom Scroll Area (0% ~ 37%, clean light sheet)
             // =========================================================================
-            var scrollGo = CreatePanel("UpgradeScrollView", safeGo.transform, new Color(0.08f, 0.10f, 0.14f, 1f));
-            SetAnchors(scrollGo, new Vector2(0f, 0f), new Vector2(1f, 0.36f));
+            var scrollGo = CreatePanel("UpgradeScrollView", safeGo.transform, new Color(0.95f, 0.96f, 0.98f, 1f));
+            SetAnchors(scrollGo, new Vector2(0f, 0f), new Vector2(1f, 0.37f));
             var scrollRect = scrollGo.gameObject.AddComponent<ScrollRect>();
             scrollRect.horizontal = false;
             scrollRect.vertical = true;
