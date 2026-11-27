@@ -28,6 +28,7 @@ namespace OfficeWorker.Runtime.UI
         [SerializeField] private Text feverStatusText;
         [SerializeField] private Image characterBodyImage;
         [SerializeField] private Text characterCaptionText;
+        [SerializeField] private OfficeWorkerCharacterView characterView;
         [SerializeField] private Button bonusCardButton;
 
         public void Configure(
@@ -41,7 +42,8 @@ namespace OfficeWorker.Runtime.UI
             Text feverStatus,
             Image characterBody,
             Text characterCaption,
-            Button bonusCard)
+            Button bonusCard,
+            OfficeWorkerCharacterView workerCharacter = null)
         {
             if (gameManager != null)
             {
@@ -60,6 +62,10 @@ namespace OfficeWorker.Runtime.UI
             characterBodyImage = characterBody;
             characterCaptionText = characterCaption;
             bonusCardButton = bonusCard;
+            if (workerCharacter != null)
+            {
+                characterView = workerCharacter;
+            }
 
             if (bonusCardButton != null)
             {
@@ -162,14 +168,18 @@ namespace OfficeWorker.Runtime.UI
                 prestigeBadgeText.text = $"이직 x{state.prestigeMultiplier:0.##}";
             }
 
-            if (characterBodyImage != null)
+            if (characterView != null)
+            {
+                characterView.SetRank(rankIndex);
+            }
+            else if (characterBodyImage != null)
             {
                 characterBodyImage.color = RankColors[Mathf.Clamp(rankIndex, 0, RankColors.Length - 1)];
             }
 
             if (characterCaptionText != null)
             {
-                characterCaptionText.text = $"{rankName}\n(화면 터치로 업무!)";
+                characterCaptionText.text = $"{rankName} · 화면을 터치해 업무!";
             }
 
             HandleBonusCardChanged(gameManager.BonusCardActive);

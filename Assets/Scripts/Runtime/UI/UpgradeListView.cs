@@ -21,6 +21,9 @@ namespace OfficeWorker.Runtime.UI
         [SerializeField] private GameManager gameManager;
         [SerializeField] private RectTransform contentRoot;
         [SerializeField] private Button[] tabButtons;
+        [SerializeField] private Sprite cardSprite;
+        [SerializeField] private Sprite buttonSprite;
+        [SerializeField] private Sprite badgeSprite;
 
         private int currentTab;
         private bool rowsBuilt;
@@ -31,11 +34,20 @@ namespace OfficeWorker.Runtime.UI
         private RowWidgets[] companyRows;
         private RowWidgets prestigeRow;
 
-        public void Configure(GameManager manager, RectTransform content, Button[] tabs)
+        public void Configure(
+            GameManager manager,
+            RectTransform content,
+            Button[] tabs,
+            Sprite card = null,
+            Sprite button = null,
+            Sprite badge = null)
         {
             gameManager = manager;
             contentRoot = content;
             tabButtons = tabs;
+            if (card != null) cardSprite = card;
+            if (button != null) buttonSprite = button;
+            if (badge != null) badgeSprite = badge;
 
             if (Application.isPlaying)
             {
@@ -116,13 +128,13 @@ namespace OfficeWorker.Runtime.UI
                 return;
             }
 
-            workSkillRow = CreateRow("Row_WorkSkill", hasSecondary: false, () => gameManager?.UpgradeWorkSkill());
+            workSkillRow = CreateRow("Row_WorkSkill", new Color(0.24f, 0.68f, 0.98f, 1f), hasSecondary: false, () => gameManager?.UpgradeWorkSkill());
 
             staffRows = new RowWidgets[GameCatalog.StaffDefinitions.Length];
             for (int i = 0; i < staffRows.Length; i++)
             {
                 int tier = i;
-                staffRows[i] = CreateRow($"Row_Staff_{i}", hasSecondary: false, () => gameManager?.UpgradeStaff(tier));
+                staffRows[i] = CreateRow($"Row_Staff_{i}", new Color(0.22f, 0.78f, 0.56f, 1f), hasSecondary: false, () => gameManager?.UpgradeStaff(tier));
             }
 
             assetRows = new RowWidgets[GameCatalog.AssetDefinitions.Length];
@@ -131,6 +143,7 @@ namespace OfficeWorker.Runtime.UI
                 int idx = i;
                 assetRows[i] = CreateRow(
                     $"Row_Asset_{i}",
+                    new Color(0.96f, 0.72f, 0.20f, 1f),
                     hasSecondary: true,
                     () => gameManager?.BuyAsset(idx),
                     () => gameManager?.SellAsset(idx));
@@ -140,10 +153,10 @@ namespace OfficeWorker.Runtime.UI
             for (int i = 0; i < companyRows.Length; i++)
             {
                 int idx = i;
-                companyRows[i] = CreateRow($"Row_Company_{i}", hasSecondary: false, () => gameManager?.AcquireCompany(idx));
+                companyRows[i] = CreateRow($"Row_Company_{i}", new Color(0.68f, 0.42f, 0.94f, 1f), hasSecondary: false, () => gameManager?.AcquireCompany(idx));
             }
 
-            prestigeRow = CreateRow("Row_Prestige", hasSecondary: false, () => gameManager?.DoPrestige());
+            prestigeRow = CreateRow("Row_Prestige", new Color(0.96f, 0.42f, 0.34f, 1f), hasSecondary: false, () => gameManager?.DoPrestige());
             rowsBuilt = true;
             UpdateTabVisibility();
         }
@@ -165,12 +178,20 @@ namespace OfficeWorker.Runtime.UI
             {
                 for (int i = 0; i < tabButtons.Length; i++)
                 {
+                    if (tabButtons[i] == null) continue;
+                    bool selected = i == currentTab;
                     var img = tabButtons[i].GetComponent<Image>();
                     if (img != null)
                     {
-                        img.color = i == currentTab
-                            ? new Color(0.20f, 0.52f, 0.90f, 1f)
-                            : new Color(0.18f, 0.21f, 0.27f, 1f);
+                        img.color = selected
+                            ? new Color(0.20f, 0.56f, 0.96f, 1f)
+                            : new Color(0.16f, 0.20f, 0.28f, 1f);
+                    }
+
+                    var lbl = tabButtons[i].GetComponentInChildren<Text>();
+                    if (lbl != null)
+                    {
+                        lbl.color = selected ? Color.white : new Color(0.72f, 0.78f, 0.88f, 1f);
                     }
                 }
             }
@@ -272,7 +293,7 @@ namespace OfficeWorker.Runtime.UI
             }
         }
 
-        private RowWidgets CreateRow(string objectName, bool hasSecondary, Action onPrimary, Action onSecondary = null)
+        private RowWidgets CreateRow(string objectName, Color accentColor, bool hasSecondary, Action onPrimary, Action onSecondary = null)
         {
             Font font = KoreanFontProvider.GetFont();
 
@@ -280,37 +301,59 @@ namespace OfficeWorker.Runtime.UI
             rowGo.transform.SetParent(contentRoot, false);
 
             var bg = rowGo.GetComponent<Image>();
-            bg.color = new Color(0.15f, 0.17f, 0.22f, 1f);
+            if (cardSprite != null)
+            {
+                bg.sprite = cardSprite;
+                bg.type = Image.Type.Sliced;
+            }
+            bg.color = new Color(0.14f, 0.17f, 0.24f, 1f);
 
             var le = rowGo.GetComponent<LayoutElement>();
-            le.preferredHeight = 148f;
-            le.minHeight = 148f;
+            le.preferredHeight = 152f;
+            le.minHeight = 152f;
+
+            // 좌측 컬러 포인트 바
+            var accentGo = new GameObject("AccentBar", typeof(RectTransform), typeof(Image));
+            accentGo.transform.SetParent(rowGo.transform, false);
+            var accentRect = accentGo.GetComponent<RectTransform>();
+            accentRect.anchorMin = new Vector2(0f, 0.16f);
+            accentRect.anchorMax = new Vector2(0f, 0.84f);
+            accentRect.offsetMin = new Vector2(14f, 0f);
+            accentRect.offsetMax = new Vector2(24f, 0f);
+            var accentImg = accentGo.GetComponent<Image>();
+            if (badgeSprite != null)
+            {
+                accentImg.sprite = badgeSprite;
+                accentImg.type = Image.Type.Sliced;
+            }
+            accentImg.color = accentColor;
+            accentImg.raycastTarget = false;
 
             var titleGo = new GameObject("Title", typeof(RectTransform), typeof(Text));
             titleGo.transform.SetParent(rowGo.transform, false);
             var titleRect = titleGo.GetComponent<RectTransform>();
-            titleRect.anchorMin = new Vector2(0f, 0.5f);
+            titleRect.anchorMin = new Vector2(0f, 0.50f);
             titleRect.anchorMax = new Vector2(hasSecondary ? 0.58f : 0.72f, 1f);
-            titleRect.offsetMin = new Vector2(24f, 6f);
+            titleRect.offsetMin = new Vector2(38f, 4f);
             titleRect.offsetMax = new Vector2(-8f, -14f);
             var titleText = titleGo.GetComponent<Text>();
             titleText.font = font;
             titleText.fontSize = 30;
             titleText.fontStyle = FontStyle.Bold;
-            titleText.color = Color.white;
+            titleText.color = new Color(0.96f, 0.98f, 1f, 1f);
             titleText.alignment = TextAnchor.LowerLeft;
 
             var subGo = new GameObject("Subtitle", typeof(RectTransform), typeof(Text));
             subGo.transform.SetParent(rowGo.transform, false);
             var subRect = subGo.GetComponent<RectTransform>();
             subRect.anchorMin = new Vector2(0f, 0f);
-            subRect.anchorMax = new Vector2(hasSecondary ? 0.58f : 0.72f, 0.5f);
-            subRect.offsetMin = new Vector2(24f, 14f);
+            subRect.anchorMax = new Vector2(hasSecondary ? 0.58f : 0.72f, 0.50f);
+            subRect.offsetMin = new Vector2(38f, 14f);
             subRect.offsetMax = new Vector2(-8f, -4f);
             var subText = subGo.GetComponent<Text>();
             subText.font = font;
             subText.fontSize = 23;
-            subText.color = new Color(0.76f, 0.80f, 0.86f, 1f);
+            subText.color = new Color(0.72f, 0.78f, 0.88f, 1f);
             subText.alignment = TextAnchor.UpperLeft;
 
             Button primaryBtn = CreateRowButton(
@@ -350,7 +393,7 @@ namespace OfficeWorker.Runtime.UI
             };
         }
 
-        private static Button CreateRowButton(
+        private Button CreateRowButton(
             Transform parent,
             string name,
             Vector2 anchorMin,
@@ -369,9 +412,18 @@ namespace OfficeWorker.Runtime.UI
             rect.offsetMax = Vector2.zero;
 
             var img = btnGo.GetComponent<Image>();
+            if (buttonSprite != null)
+            {
+                img.sprite = buttonSprite;
+                img.type = Image.Type.Sliced;
+            }
             img.color = color;
 
             var btn = btnGo.GetComponent<Button>();
+            var colors = btn.colors;
+            colors.disabledColor = new Color(0.32f, 0.36f, 0.44f, 0.65f);
+            colors.pressedColor = new Color(0.82f, 0.82f, 0.82f, 1f);
+            btn.colors = colors;
 
             var labelGo = new GameObject("Label", typeof(RectTransform), typeof(Text));
             labelGo.transform.SetParent(btnGo.transform, false);
